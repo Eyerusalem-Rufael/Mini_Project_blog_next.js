@@ -8,3 +8,13 @@ body {
 nav {
   background-color: rgba(0, 0, 0, 0.8);
 }
+h1, h2, h3, h4 {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+p {
+  line-height: 1.7;
+  font-size: 1.05rem;
+ 
+}

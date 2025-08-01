@@ -8,9 +8,10 @@ export default function Hero() {
         alt="hacker"
         width={1920}
         height={500}
-        className="w-full object-cover"
+        className="w-full object-cover h-64 md:h-125"
         priority
       />
     </header>
   );
 }
+
