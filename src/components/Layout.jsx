@@ -3,7 +3,7 @@ import Footer from './Footer'
 
 export default function Layout({ children }) {
   return (
-    <div className="flex flex-col min-h-screen pt-4">
+    <div className="flex flex-col min-h-screen pt-2">
       <Navbar />
       <main className="flex-grow">
         {children}

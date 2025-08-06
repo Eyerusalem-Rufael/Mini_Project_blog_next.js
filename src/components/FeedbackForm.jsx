@@ -15,23 +15,26 @@ export default function FeedbackForm({ onAddComment }) {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.comment) {
-      alert("Please fill in all fields.");
-      return;
-    }
+ const handleSubmit = async (e) => {
+   e.preventDefault();
+   if (!formData.name || !formData.email || !formData.comment) {
+     alert("Please fill in all fields.");
+     return;
+   }
 
-    // Send comment to parent
-    onAddComment(formData);
+   await fetch("/api/comments", {
+     method: "POST",
+     headers: { "Content-Type": "application/json" },
+     body: JSON.stringify(formData),
+   });
 
-    // Reset form
-    setFormData({
-      name: "",
-      email: "",
-      comment: "",
-    });
-  };
+   // Send comment to parent
+   onAddComment(formData);
+
+   setFormData({ name: "", email: "", comment: "" });
+   
+ };
+
 
   return (
     <section id="form" className="my-12 px-4 max-w-5xl mx-auto">
@@ -92,7 +95,7 @@ export default function FeedbackForm({ onAddComment }) {
 
             <button
               type="submit"
-              className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+              className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition cursor-pointer"
             >
               Submit
             </button>

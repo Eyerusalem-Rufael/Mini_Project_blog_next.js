@@ -2,7 +2,7 @@
 
 export default function ContactPage() {
   return (
-    <section className="flex flex-col md:flex-row max-w-6xl mx-auto my-12 px-6 gap-10">
+    <section className="flex flex-col md:flex-row max-w-6xl mx-auto mt-20 my-12 px-6 gap-10">
       <div className="flex-1 space-y-6">
         <h2 className="text-4xl font-bold">Let's get in touch</h2>
         <p className="text-lg text-gray-600">
@@ -56,7 +56,7 @@ export default function ContactPage() {
             className="p-2 text-white rounded md:col-span-2"
           ></textarea>
         </div>
-        <button className="bg-blue-500 text-white px-6 py-2 rounded font-bold hover:bg-blue-550">
+        <button className="bg-blue-500 text-white px-6 py-2 rounded font-bold hover:bg-blue-550 cursor-pointer">
           Send to us
         </button>
       </form>
