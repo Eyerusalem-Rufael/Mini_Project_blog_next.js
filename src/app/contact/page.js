@@ -4,9 +4,9 @@ export default function ContactPage() {
   return (
     <section className="flex flex-col md:flex-row max-w-6xl mx-auto mt-20 my-12 px-6 gap-10">
       <div className="flex-1 space-y-6">
-        <h2 className="text-4xl font-bold">Let's get in touch</h2>
+        <h2 className="text-4xl font-bold">{`Let's get in touch`}</h2>
         <p className="text-lg text-gray-600">
-          Don’t be afraid to say hello with us!
+          {`Don’t be afraid to say hello with us!`}
         </p>
         <div>
           <p className="font-semibold">Phone</p>

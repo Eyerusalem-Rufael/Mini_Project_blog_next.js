@@ -1,6 +1,11 @@
-// context/PostContext.js
 "use client";
-import { createContext, useContext, useState, useEffect } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
 
 const PostContext = createContext();
 
@@ -16,7 +21,7 @@ export function PostProvider({ children }) {
     body: post.body || post.text || "",
   });
 
-  const loadMore = async () => {
+  const loadMore = useCallback(async () => {
     if (loading || allLoaded) return;
 
     setLoading(true);
@@ -32,7 +37,7 @@ export function PostProvider({ children }) {
       } else {
         const normalized = data.map(normalizePost);
 
-        // Avoid duplicates
+        
         setPosts((prev) => {
           const ids = new Set(prev.map((p) => p.id));
           const filtered = normalized.filter((post) => !ids.has(post.id));
@@ -44,12 +49,11 @@ export function PostProvider({ children }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [loading, allLoaded, posts.length]);
 
   useEffect(() => {
-    // Initial load
     loadMore();
-  }, []);
+  }, [loadMore]);
 
   return (
     <PostContext.Provider value={{ posts, loadMore, loading, allLoaded }}>
