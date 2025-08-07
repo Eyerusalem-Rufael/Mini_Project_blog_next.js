@@ -1,9 +1,9 @@
-export default function PostCard({ title, text, extra }) {
+
+export default function PostCard({ title, text }) {
   return (
-    <div className="bg-white shadow-xl rounded-lg p-5 hover:shadow-2xl transition-all duration-300 h-full">
-      <h5 className="text-lg font-semibold mb-2">{title}</h5>
-      <p className="text-gray-800 leading-relaxed">{text}</p>
-      {extra && <div className="mt-3">{extra}</div>}
+    <div className="p-4 shadow-md border border-gray-200 rounded-2xl bg-white hover:shadow-lg transition-shadow duration-300">
+      <h4 className="font-bold text-lg text-gray-900 mb-2">{title}</h4>
+      <p className="text-gray-700 text-sm">{text}</p>
     </div>
   );
 }

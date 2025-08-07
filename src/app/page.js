@@ -29,7 +29,7 @@ export default function Home() {
               <Link key={post.id} href={`/blog/${post.id}`}>
                 <PostCard
                   title={post.title}
-                  text={post.text}
+                  text={post.body}
                   extra={post.extra}
                 />
               </Link>

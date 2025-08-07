@@ -1,34 +1,58 @@
+// context/PostContext.js
 "use client";
-import { createContext, useContext, useState } from "react";
-import postData from "../components/postData";
+import { createContext, useContext, useState, useEffect } from "react";
 
 const PostContext = createContext();
 
 export function PostProvider({ children }) {
-  const [posts, setPosts] = useState(postData.map((p, i) => ({ id: i, ...p })));
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [allLoaded, setAllLoaded] = useState(false);
+  const POSTS_LIMIT = 7;
 
-const loadMore = async () => {
-  const res = await fetch(
-    `https://jsonplaceholder.typicode.com/posts?_start=${posts.length}&_limit=4`
-  );
-  const data = await res.json();
-
-  // Find the current max ID in your posts
-  const currentMaxId =
-    posts.length > 0 ? Math.max(...posts.map((p) => p.id)) : 0;
-
-  // Assign new unique IDs sequentially
-  const newPosts = data.map((post, index) => ({
-    id: currentMaxId + index + 1, 
+  const normalizePost = (post) => ({
+    id: post.id,
     title: post.title,
-    text: post.body,
-  }));
+    body: post.body || post.text || "",
+  });
 
-  setPosts((prev) => [...prev, ...newPosts]);
-};
+  const loadMore = async () => {
+    if (loading || allLoaded) return;
+
+    setLoading(true);
+
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/posts?_start=${posts.length}&_limit=${POSTS_LIMIT}`
+      );
+      const data = await res.json();
+
+      if (data.length === 0) {
+        setAllLoaded(true);
+      } else {
+        const normalized = data.map(normalizePost);
+
+        // Avoid duplicates
+        setPosts((prev) => {
+          const ids = new Set(prev.map((p) => p.id));
+          const filtered = normalized.filter((post) => !ids.has(post.id));
+          return [...prev, ...filtered];
+        });
+      }
+    } catch (err) {
+      console.error("Failed to load posts:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    // Initial load
+    loadMore();
+  }, []);
 
   return (
-    <PostContext.Provider value={{ posts, loadMore }}>
+    <PostContext.Provider value={{ posts, loadMore, loading, allLoaded }}>
       {children}
     </PostContext.Provider>
   );
