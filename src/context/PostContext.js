@@ -1,11 +1,5 @@
 "use client";
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useCallback,
-} from "react";
+import { createContext, useContext, useState } from "react";
 
 const PostContext = createContext();
 
@@ -21,7 +15,7 @@ export function PostProvider({ children }) {
     body: post.body || post.text || "",
   });
 
-  const loadMore = useCallback(async () => {
+  const loadMore = async () => {
     if (loading || allLoaded) return;
 
     setLoading(true);
@@ -37,7 +31,6 @@ export function PostProvider({ children }) {
       } else {
         const normalized = data.map(normalizePost);
 
-        
         setPosts((prev) => {
           const ids = new Set(prev.map((p) => p.id));
           const filtered = normalized.filter((post) => !ids.has(post.id));
@@ -49,11 +42,7 @@ export function PostProvider({ children }) {
     } finally {
       setLoading(false);
     }
-  }, [loading, allLoaded, posts.length]);
-
-  useEffect(() => {
-    loadMore();
-  }, [loadMore]);
+  };
 
   return (
     <PostContext.Provider value={{ posts, loadMore, loading, allLoaded }}>

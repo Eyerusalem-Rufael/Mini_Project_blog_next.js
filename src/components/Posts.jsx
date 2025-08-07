@@ -1,10 +1,16 @@
-// components/Posts.jsx
 "use client";
+import { useEffect } from "react";
 import { usePosts } from "../context/PostContext";
 import PostCard from "./PostCard";
 
 export default function Posts() {
   const { posts, loadMore, loading, allLoaded } = usePosts();
+
+  useEffect(() => {
+    if (posts.length === 0) {
+      loadMore();
+    }
+  }, []);
 
   return (
     <section className="my-12 max-w-5xl mx-auto px-4">
